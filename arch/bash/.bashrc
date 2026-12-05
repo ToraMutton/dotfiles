@@ -103,3 +103,14 @@ if [[ -n ${GHOSTTY_RESOURCES_DIR:-} && -z ${SSH_CONNECTION:-} && -z ${GREETING_S
     export GREETING_SHOWN=1
     "$HOME/.local/bin/greeting"
 fi
+
+# Use the homepage's .nvmrc when opening a terminal in the project.
+export NVM_DIR="$HOME/.nvm"
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+    source "$NVM_DIR/nvm.sh" --no-use
+    case "$PWD" in
+        "$HOME/Projects/toramutton-homepage"|"$HOME/Projects/toramutton-homepage/"*)
+            nvm use --silent
+            ;;
+    esac
+fi
