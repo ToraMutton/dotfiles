@@ -1,6 +1,6 @@
 # rigel-14 lecture sync: ビルド中間生成物は同期しない。
 # 同期中に書き換わって md5 不一致 (corrupted on transfer) で bisync が止まるのを防ぐ。
-# PDF とソース (.tex, .c など) は同期する。
+# 下記の除外に該当しない PDF とソースは同期する。
 - *.aux
 - *.log
 - *.fls
@@ -8,3 +8,13 @@
 - *.fdb_latexmk
 - *.synctex.gz
 - *.o
+
+# 数値計算の LaTeX ソースとレポートを同期しない。
+- /5.2_数値計算/**/*.tex
+- /5.2_数値計算/**/*.sty
+- /5.2_数値計算/**/*.synctex*
+- /5.2_数値計算/**/report/**
+- /5.2_数値計算/08/figures/**
+# 数値計算の Makefile (make main) が report/ の外に生成するファイル。
+- /5.2_数値計算/**/*.dvi
+- /5.2_数値計算/**/main.pdf
